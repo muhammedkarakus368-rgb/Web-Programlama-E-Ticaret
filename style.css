@@ -1,0 +1,247 @@
+/* ==========================================================================
+   1. Genel Sıfırlamalar ve Temel Seçiciler 
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f8f9fa;
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* ==========================================================================
+   2. Layout & Flexbox Yapıları 
+   ========================================================================== */
+.main-header {
+    display: flex; /* Flexbox kullanımı */
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    background-color: #2c3e50;
+    color: white;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.main-nav ul {
+    display: flex; 
+    list-style: none;
+}
+
+.main-nav ul li a {
+    color: white;
+    text-decoration: none;
+    padding: 10px 15px;
+    font-weight: 500;
+    transition: background 0.3s, color 0.3s;
+}
+
+
+.main-nav ul li a:hover {
+    background-color: #34495e;
+    border-radius: 4px;
+    color: #2ecc71;
+}
+
+/* 4. CSS Position: Sticky Özelliği */
+.sticky-bar {
+    position: -webkit-sticky;
+    position: sticky;
+    top: 0;
+    background-color: #e74c3c;
+    color: white;
+    text-align: center;
+    padding: 10px 0;
+    z-index: 1000;
+    font-size: 14px;
+    font-weight: bold;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.main-content {
+    flex: 1;
+    padding: 20px 0;
+}
+
+.main-footer {
+    background-color: #2c3e50;
+    color: white;
+    text-align: center;
+    padding: 20px 0;
+    margin-top: auto;
+    font-size: 14px;
+}
+
+/* ==========================================================================
+   3. Anasayfa Tasarımı
+   ========================================================================== */
+.hero-section {
+    background: linear-gradient(rgba(44, 62, 80, 0.8), rgba(44, 62, 80, 0.8)), url('https://picsum.photos/id/26/1200/500') no-repeat center center/cover;
+    height: 400px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    padding: 0 20px;
+}
+
+.hero-content h1 { font-size: 42px; margin-bottom: 15px; }
+.hero-content p { font-size: 18px; margin-bottom: 25px; }
+.btn-shop {
+    background-color: #2ecc71;
+    color: white;
+    text-decoration: none;
+    padding: 12px 30px;
+    border-radius: 25px;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+.btn-shop:hover { background-color: #27ae60; }
+
+/* ==========================================================================
+   4. Ürünler Sayfası: CSS Grid & Card Tasarımı 
+   ========================================================================== */
+.products-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 28px;
+    color: #2c3e50;
+}
+
+/* 3. CSS Grid Kullanımı */
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 30px;
+}
+
+/* Ürün Kartı Alanı (Relative) */
+.product-card {
+    background-color: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.3s;
+}
+
+.product-card:hover { transform: translateY(-5px); }
+.product-card img { width: 100%; border-radius: 4px; margin-bottom: 15px; }
+.product-card h3 { font-size: 18px; margin-bottom: 10px; color: #333; }
+.product-card .price { font-size: 20px; font-weight: bold; color: #e74c3c; margin-bottom: 15px; }
+
+/* 4. CSS Position: Absolute Badges */
+.badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    padding: 6px 12px;
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+    border-radius: 4px;
+    text-transform: uppercase;
+}
+.discount { background-color: #e67e22; }
+.new { background-color: #2ecc71; }
+
+.card-buttons { display: flex; gap: 10px; justify-content: center; }
+.btn-detail, .btn-add {
+    padding: 8px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 600;
+    text-decoration: none;
+    font-size: 14px;
+}
+.btn-detail { background-color: #eee; color: #333; }
+.btn-add { background-color: #3498db; color: white; }
+.btn-add:hover { background-color: #2980b9; }
+
+/* ==========================================================================
+   5. Ürün Detay Sayfası Tasarımı 
+   ========================================================================== */
+.product-detail-container {
+    max-width: 1000px;
+    margin: 40px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+    display: flex;
+    gap: 40px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.detail-image img { width: 100%; border-radius: 8px; max-width: 450px; }
+.detail-info { display: flex; flex-direction: column; justify-content: center; }
+.detail-info h2 { font-size: 28px; color: #2c3e50; margin-bottom: 15px; }
+.detail-price { font-size: 24px; color: #e74c3c; font-weight: bold; margin-bottom: 20px; }
+.detail-desc { line-height: 1.6; color: #666; margin-bottom: 25px; }
+.detail-features { margin-bottom: 25px; }
+.detail-features ul { margin-top: 10px; margin-left: 20px; color: #555; }
+.btn-detail-add {
+    background-color: #2ecc71;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 4px;
+    cursor: pointer;
+    align-self: flex-start;
+}
+
+/* ==========================================================================
+   6. Sepet Sayfası Tasarımı
+   ========================================================================== */
+.cart-container { max-width: 800px; margin: 40px auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+.cart-table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+.cart-table th, .cart-table td { padding: 12px; border-bottom: 1px solid #ddd; text-align: left; }
+.cart-table th { background-color: #f1f2f6; }
+.cart-summary { text-align: right; margin-top: 20px; font-size: 18px; }
+.btn-checkout { background-color: #e67e22; color: white; border: none; padding: 10px 20px; font-weight: bold; border-radius: 4px; margin-top: 10px; cursor: pointer; }
+
+/* ==========================================================================
+   7. İletişim Formu Tasarımı
+   ========================================================================== */
+.contact-container {
+    max-width: 600px;
+    margin: 40px auto;
+    background: white;
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.contact-container h2 { margin-bottom: 10px; color: #2c3e50; }
+.contact-container p { color: #7f8c8d; margin-bottom: 25px; font-size: 15px; }
+.form-group { margin-bottom: 20px; }
+.form-group label { display: block; font-weight: 600; margin-bottom: 8px; color: #34495e; }
+.form-control { width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 4px; font-size: 15px; transition: border 0.3s; }
+.form-control:focus { border-color: #3498db; outline: none; }
+.btn-submit { background-color: #2ecc71; color: white; border: none; padding: 12px 20px; width: 100%; font-size: 16px; font-weight: bold; border-radius: 4px; cursor: pointer; transition: background 0.3s; }
+.btn-submit:hover { background-color: #27ae60; }

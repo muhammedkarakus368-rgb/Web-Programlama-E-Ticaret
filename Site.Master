@@ -1,0 +1,37 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="WebProje.Site" %>
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>E-Ticaret Projesi | Muhammed Can Karakuş</title>
+    <link href="css/style.css" rel="stylesheet" />
+</head>
+<body>
+    <header class="main-header">
+        <div class="logo">MCK Store</div>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="Default.aspx">Anasayfa</a></li>
+                <li><a href="Urunler.aspx">Ürünler</a></li>
+                <li><a href="Sepet.aspx">Sepetim</a></li>
+                <li><a href="Iletisim.aspx">İletişim</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="sticky-bar">
+        🚀 500 TL ve Üzeri Alışverişlerde Kargo Bedava!
+    </div>
+
+    <main class="main-content">
+        <asp:ContentPlaceHolder ID="MainContent" runat="server">
+        </asp:ContentPlaceHolder>
+    </main>
+
+    <footer class="main-footer">
+        <p>&copy; 2026 Muhammed Can Karakuş (1256706048) - Tüm Hakları Saklıdır. Web Programlama Ödevi.</p>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
